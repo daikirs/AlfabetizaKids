@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AlfabetizaKids - Kit de Alfabetização Infantil</title>
+    
+    <!-- Preconnect to critical origins -->
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" as="image" href="https://res.cloudinary.com/dqo8brlou/image/upload/f_auto,q_auto,w_600/v1772982330/LOGO_ip9vmf.webp" fetchpriority="high" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" media="print" onload="this.media='all'" />
+    <link rel="preload" as="image" href="https://res.cloudinary.com/dqo8brlou/image/upload/f_auto,q_auto,w_1200/v1772981348/banner-principal_gjao2k.webp" fetchpriority="high" />
+    
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" />
+    </noscript>
+
+    <!-- Utmify Scripts -->
+    <script>
+      window.pixelId = "69b875bcf685f6a069c257cc";
+      var a = document.createElement("script");
+      a.setAttribute("async", "");
+      a.setAttribute("defer", "");
+      a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+      document.head.appendChild(a);
+    </script>
+    <script
+      src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+      data-utmify-prevent-xcod-sck
+      data-utmify-prevent-subids
+      async
+      defer
+    ></script>
+    <script type="module" crossorigin src="/assets/index-eBQNBlEl.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Comz_WrR.css">
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- ============================================================
+         NOTIFICAÇÕES DE VENDAS - ALFABETIZA KIDS
+         ============================================================ -->
+    <style>
+      #venda-toast {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        background: #ea580c;
+        border-radius: 12px;
+        box-shadow: 0 6px 24px rgba(234,88,12,0.45);
+        padding: 12px 16px 12px 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 290px;
+        z-index: 99998;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        pointer-events: none;
+        border-left: 4px solid #fff;
+      }
+      #venda-toast.show {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      #venda-toast .icon {
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 20px;
+      }
+      #venda-toast .info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #venda-toast .info .nome {
+        font-size: 13px;
+        color: #fff;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        line-height: 1.4;
+      }
+      #venda-toast .info .nome strong {
+        font-weight: 800;
+      }
+      #venda-toast .info .nome span {
+        color: #fff;
+        font-weight: 700;
+        text-decoration: underline;
+      }
+      #venda-toast .info .tempo {
+        font-size: 11px;
+        color: rgba(255,255,255,0.75);
+        font-family: 'Segoe UI', Arial, sans-serif;
+      }
+
+      /* OTIMIZAÇÃO MOBILE */
+      @media (max-width: 768px) {
+        #venda-toast {
+          bottom: 16px;
+          left: 16px;
+          padding: 8px 12px 8px 8px;
+          max-width: 230px;
+          gap: 10px;
+          border-radius: 10px;
+        }
+        #venda-toast .icon {
+          width: 34px;
+          height: 34px;
+          font-size: 16px;
+        }
+        #venda-toast .info .nome {
+          font-size: 11px;
+        }
+        #venda-toast .info .tempo {
+          font-size: 9px;
+        }
+      }
+    </style>
+
+    <!-- TOAST HTML -->
+    <div id="venda-toast">
+      <div class="icon">📓</div>
+      <div class="info">
+        <div class="nome" id="venda-nome"></div>
+        <div class="tempo" id="venda-tempo"></div>
+      </div>
+    </div>
+
+    <script src="/notifications-data.js"></script>
+    <script>
+      // Embaralha array aleatoriamente
+      function embaralhar(arr) {
+        return arr.slice().sort(() => Math.random() - 0.5);
+      }
+
+      let fila = embaralhar(window.compradores);
+      let indice = 0;
+
+      function mostrarNotificacao() {
+        if (indice >= fila.length) {
+          fila = embaralhar(window.compradores);
+          indice = 0;
+        }
+
+        const pessoa = fila[indice++];
+        const tempo = window.temposNotificacao[Math.floor(Math.random() * window.temposNotificacao.length)];
+        const toast = document.getElementById('venda-toast');
+
+        document.getElementById('venda-nome').innerHTML = 
+          `<strong>${pessoa.nome} (${pessoa.uf})</strong> adquiriu o <span>Plano Premium</span>`;
+        document.getElementById('venda-tempo').textContent = tempo;
+
+        toast.classList.add('show');
+
+        // Tempo que a notificação fica visível (4 segundos)
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+
+        // Próxima notificação configurada para aparecer entre 5 e 10 segundos 
+        // após a conclusão da animação de saída ou início do ciclo.
+        const proximoIntervalo = Math.floor(Math.random() * (10000 - 5000 + 1)) + 5000;
+        setTimeout(mostrarNotificacao, proximoIntervalo + 4000); 
+      }
+
+      // Primeira notificação aparece após 3 segundos
+      setTimeout(mostrarNotificacao, 3000);
+    </script>
+  </body>
+</html>
+
